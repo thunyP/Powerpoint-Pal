@@ -32,6 +32,10 @@ DEBUG = os.getenv("DECK_DEBUG", "1") == "1"
 # (projects usually have 3+ sources), without burying the question in loosely related text.
 TOP_K = 4
 
+# The terminal shows only the first 300 characters of each retrieved chunk so the output stays
+# readable. The model still receives the whole chunk.
+CHUNK_PREVIEW_CHARS = 300
+
 
 # ----------------------------------------------------------------------
 # 1. SYSTEM PROMPT
@@ -193,7 +197,8 @@ def retrieve_context(question):
         for i, (doc, score) in enumerate(results, 1):
             print(f"--- chunk {i} | score={score:.4f} | source={os.path.basename(doc.metadata.get('source', '?'))}"
                   f" | page={doc.metadata.get('page', '-')}")
-            print(doc.page_content)
+            text = doc.page_content.replace("\n", " ")
+            print(text if len(text) <= CHUNK_PREVIEW_CHARS else text[:CHUNK_PREVIEW_CHARS] + " ...")
 
     if not results:
         return "(no excerpts found: the project has no readable documents yet)"
