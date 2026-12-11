@@ -1,0 +1,30 @@
+# Multi-File PowerPoint Builder Agent - Python dependencies
+
+# Web UI
+streamlit
+
+# LLM client + environment variables
+openai
+python-dotenv
+
+# Tool framework (@tool, OpenAI schema conversion)
+langchain-core
+
+# RAG: load + chunk documents, embed them, store/search them in FAISS
+langchain-community
+langchain-openai
+langchain-text-splitters
+faiss-cpu
+
+# Data handling and charts
+pandas
+openpyxl         # lets pandas read .xlsx files
+matplotlib
+
+# File readers / writers
+python-pptx      # pptx  (PowerPoint read/write)
+python-docx      # docx  (Word read)
+pypdf            # PDF read
+
+# Typing helpers (TypedDict Required/NotRequired on older Python)
+typing-extensions

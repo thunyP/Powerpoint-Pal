@@ -1,0 +1,18 @@
+# Secrets: never commit API keys
+.env
+.streamlit/secrets.toml
+
+# Virtual environments, caches and editor settings
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+
+# Files the app creates while running (uploads, decks, charts, chats, FAISS indexes)
+projects/
+output/
+sources/
+style_previews/
