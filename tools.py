@@ -1,5 +1,7 @@
 import os
+import ast
 import json
+import operator
 import math
 import sqlite3
 from typing import Annotated, Literal, Optional
@@ -474,9 +476,15 @@ def _add_native_chart(slide, spec, left, top, width, height):
 # ======================================================================
 def _load_table(file_name, sheet_name=None):
     """Reads a CSV or Excel file from the sources folder into a DataFrame."""
+    # The error text goes straight back to the model, so name the spreadsheets it SHOULD use
+    # (otherwise it tends to give up after trying a .txt or .pdf file).
+    spreadsheets = [f for f in sorted(os.listdir(SOURCE_FOLDER)) if f.lower().endswith((".csv", ".xlsx", ".xls"))]
+    hint = f" Spreadsheets available: {spreadsheets}" if spreadsheets else " There are no spreadsheets in this project."
+    if not file_name.lower().endswith((".csv", ".xlsx", ".xls")):
+        raise ValueError(f"'{file_name}' is not a spreadsheet. This tool only works on .csv, .xlsx and .xls files.{hint}")
     path = os.path.join(SOURCE_FOLDER, file_name)
     if not os.path.exists(path):
-        raise FileNotFoundError(f"File not found: {file_name}")
+        raise FileNotFoundError(f"File not found: {file_name}.{hint}")
     if file_name.lower().endswith(".csv"):
         return pd.read_csv(path)
     return pd.read_excel(path, sheet_name=sheet_name or 0)
@@ -486,7 +494,9 @@ def _load_table(file_name, sheet_name=None):
 def query_data(
     file_name: str,
     value_column: Annotated[str, "Column to calculate on"],
-    aggregation: Literal["sum", "mean", "count", "min", "max", "median"] = "sum",
+    aggregation: Annotated[Literal["sum", "mean", "count", "min", "max", "median"],
+                           "Use 'sum' for totals, including 'which month/region/product had the highest or lowest revenue' (highest TOTAL). "
+                           "Use 'max'/'min' ONLY for the single largest/smallest row value, such as the biggest individual order."] = "sum",
     group_by: Annotated[Optional[str], "Column to group by, e.g. Region"] = None,
     filter_column: Annotated[Optional[str], "Column to filter on"] = None,
     filter_value: Annotated[Optional[str], "Keep only rows where filter_column equals this"] = None,
@@ -496,6 +506,8 @@ def query_data(
     """
     Use this tool to calculate an exact number from a spreadsheet: optionally filter rows, optionally group by a column, then sum, mean, count, min, max or median.
     ALWAYS use it whenever a slide, chart, table or answer needs a specific number that summarize_excel did not already give you (for example one region's total, the top 5 products or an average).
+    Use group_by for any breakdown, such as revenue by month, by region or by product. summarize_excel does NOT give these breakdowns.
+    "Highest/best/top month, region or product" means the highest TOTAL: use aggregation 'sum' with group_by. Do NOT use 'max' for that, because 'max' returns the largest single row, not the total.
     NEVER calculate, round or guess numbers yourself. Call this tool instead.
     Use column names exactly as summarize_excel returned them.
     """
@@ -956,13 +968,57 @@ def review_deck(file_name: Annotated[str, "The .pptx file name in the output fol
 
 
 # ----------------------------------------------------------------------
+# calculate: exact arithmetic, because language models slip on division
+# ----------------------------------------------------------------------
+_ALLOWED_OPERATORS = {
+    ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
+    ast.FloorDiv: operator.floordiv, ast.Mod: operator.mod, ast.Pow: operator.pow,
+}
+
+
+def _eval_arithmetic(node):
+    """Evaluates a parsed expression, allowing only numbers and basic arithmetic (never names or calls)."""
+    if isinstance(node, ast.Expression):
+        return _eval_arithmetic(node.body)
+    if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+        return node.value
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        value = _eval_arithmetic(node.operand)
+        return -value if isinstance(node.op, ast.USub) else value
+    if isinstance(node, ast.BinOp) and type(node.op) in _ALLOWED_OPERATORS:
+        left, right = _eval_arithmetic(node.left), _eval_arithmetic(node.right)
+        if isinstance(node.op, ast.Pow) and abs(right) > 100:
+            raise ValueError("exponent too large")
+        return _ALLOWED_OPERATORS[type(node.op)](left, right)
+    raise ValueError("only numbers and + - * / ** % ( ) are allowed")
+
+
+@tool
+def calculate(expression: Annotated[str, "Arithmetic on plain numbers, e.g. '179629.49 / 587462.46 * 100' or '206051.78 - 184955.94'"]) -> str:
+    """
+    Use this tool for ANY arithmetic on numbers you already have from other tools or the user: a percentage, share, difference, ratio, growth rate, or the sum or average of a few numbers.
+    ALWAYS use it instead of doing the math in your head, because language models make small arithmetic mistakes (especially division).
+    Do NOT use it to look up data in a file (use query_data) or for anything that is not arithmetic.
+    Write plain numbers only (no $ or % signs); commas are fine. Operators: + - * / ** % and parentheses.
+    """
+    cleaned = expression.replace(",", "").replace("$", "").strip()
+    try:
+        result = _eval_arithmetic(ast.parse(cleaned, mode="eval"))
+    except ZeroDivisionError:
+        return "Calculation error: division by zero. Check the numbers and try again."
+    except (SyntaxError, ValueError) as error:  # bad input goes back to the model instead of crashing
+        return f"Calculation error: could not evaluate '{expression}' ({error}). Use plain numbers and + - * / ** % ( )."
+    return f"{cleaned} = {round(result, 4)}"
+
+
+# ----------------------------------------------------------------------
 # Tool registry
 # ----------------------------------------------------------------------
 # All of the agent's tools, as LangChain @tool objects. To add, remove, or edit
 # a tool, just change this list and its function above - the OpenAI schema
 # (TOOLS) is generated automatically from each function's type hints, defaults,
 # and docstring, so there is no parallel description dict to keep in sync.
-DECK_TOOLS = [list_sources, read_source, summarize_excel, query_data, make_chart, build_pptx, review_deck]
+DECK_TOOLS = [list_sources, read_source, summarize_excel, query_data, calculate, make_chart, build_pptx, review_deck]
 
 # OpenAI-format tool schemas, derived straight from the @tool objects.
 TOOLS = [convert_to_openai_tool(t) for t in DECK_TOOLS]

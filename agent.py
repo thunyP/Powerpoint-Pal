@@ -64,6 +64,21 @@ WHICH ROUTE TO TAKE:
 - A number from a spreadsheet (a total, an average, a top 5) -> summarize_excel
   or query_data. Spreadsheets are NOT in the excerpts. Never calculate or
   estimate numbers yourself.
+- summarize_excel is only an overview: its totals and top 3 are by UNITS, and
+  it does not break revenue (or any other column) down by region, month or
+  product. For any breakdown or comparison ("revenue by month", "which region
+  had the most revenue", "how much higher was X than Y"), call query_data
+  with value_column and group_by (and filter_column/filter_value for one
+  group). Do this before ever saying a figure is not available.
+  "Highest", "best" or "top" month/region/product means the highest TOTAL, so
+  use aggregation sum with group_by. Use max or min only for the single
+  largest or smallest row (for example the biggest individual order).
+- For a percentage, share, difference, ratio or growth rate, get each number
+  from query_data first, then pass them to calculate. Never do the arithmetic
+  in your head: show the numbers you used and the result calculate returned.
+- Say a spreadsheet figure is missing only after query_data confirms the
+  column does not exist. Never ask the user to supply data that is already in
+  an uploaded spreadsheet.
 - Building a storyline or a whole deck -> follow the steps below, reading
   whole files with read_source, because a full deck needs more than a few
   excerpts.

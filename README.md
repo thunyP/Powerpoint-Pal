@@ -14,7 +14,7 @@ You can also ask it questions about your documents, and it answers with citation
 |---|---|
 | `app.py` | Streamlit interface: projects, file uploads, chat, downloads. No agent logic. |
 | `agent.py` | System prompt, RAG retrieval, and the agent loop (`run_agent`). |
-| `tools.py` | The agent's tools: `list_sources`, `read_source`, `summarize_excel`, `query_data`, `make_chart`, `build_pptx`, `review_deck`. |
+| `tools.py` | The agent's tools: `list_sources`, `read_source`, `summarize_excel`, `query_data`, `calculate`, `make_chart`, `build_pptx`, `review_deck`. |
 | `build_faiss_index.py` | RAG step 1: loads the documents, chunks them, embeds them and saves a FAISS index. |
 | `ui_effects.js` | Custom cursor and scrollbars for the app. |
 | `sample_data/` | Fictional demo documents and spreadsheet used to seed the Sample Project. |
@@ -23,7 +23,7 @@ You can also ask it questions about your documents, and it answers with citation
 - **RAG**: a question about what the documents say. `agent.retrieve_context` finds the
   4 closest chunks in the project's FAISS index and adds them, labeled with file and page,
   to the question sent to the model.
-- **Tools**: numbers from spreadsheets (`summarize_excel`, `query_data`), reading a
+- **Tools**: numbers from spreadsheets (`summarize_excel`, `query_data`) and exact arithmetic such as percentages and differences (`calculate`), reading a
   whole file (`read_source`), and building and checking the deck (`make_chart`,
   `build_pptx`, `review_deck`).
 - **Both**: for example, a document fact plus a spreadsheet figure on the same slide.
