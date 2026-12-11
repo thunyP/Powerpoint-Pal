@@ -1,2 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Never touch line endings in these files
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.png binary
+*.faiss binary
+*.pkl binary

@@ -1,7 +1,7 @@
 # Multi-File PowerPoint Builder Agent - Python dependencies
 
 # Web UI
-streamlit
+streamlit==1.68.0  # pinned: the version this app was tested on
 
 # LLM client + environment variables
 openai

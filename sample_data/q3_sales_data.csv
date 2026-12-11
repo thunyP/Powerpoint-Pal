@@ -1,0 +1,61 @@
+Month,Region,Product,Units,Revenue,Returns
+July,North,Trail Boots,91,12029.01,2
+July,North,Rain Jackets,107,11992.21,6
+July,North,Camp Stoves,71,4967.81,3
+July,North,Backpacks,90,9647.36,6
+July,North,Water Bottles,283,7596.26,17
+July,South,Trail Boots,78,10898.41,1
+July,South,Rain Jackets,100,11346.72,2
+July,South,Camp Stoves,58,4300.93,3
+July,South,Backpacks,73,7933.14,1
+July,South,Water Bottles,239,6361.03,11
+July,East,Trail Boots,72,9405.32,1
+July,East,Rain Jackets,102,11863.97,6
+July,East,Camp Stoves,69,4966.15,4
+July,East,Backpacks,78,8508.46,2
+July,East,Water Bottles,265,7100.21,10
+July,West,Trail Boots,107,13993.18,2
+July,West,Rain Jackets,132,15522.99,2
+July,West,Camp Stoves,80,5735.39,4
+July,West,Backpacks,129,13286.68,6
+July,West,Water Bottles,272,7500.71,18
+August,North,Trail Boots,100,13589.91,2
+August,North,Rain Jackets,101,11474.94,2
+August,North,Camp Stoves,65,4861.12,2
+August,North,Backpacks,111,12005.59,6
+August,North,Water Bottles,306,8386.82,11
+August,South,Trail Boots,79,10587.79,1
+August,South,Rain Jackets,84,9774.89,3
+August,South,Camp Stoves,71,5183.58,4
+August,South,Backpacks,84,8969.65,5
+August,South,Water Bottles,199,5189.43,8
+August,East,Trail Boots,84,11289.21,1
+August,East,Rain Jackets,98,11017.84,4
+August,East,Camp Stoves,60,4191.46,3
+August,East,Backpacks,92,9427.72,6
+August,East,Water Bottles,258,7192.18,13
+August,West,Trail Boots,119,15954.68,2
+August,West,Rain Jackets,164,18908.06,5
+August,West,Camp Stoves,82,5975.99,5
+August,West,Backpacks,121,13130.24,6
+August,West,Water Bottles,342,9343.64,19
+September,North,Trail Boots,116,15153.37,3
+September,North,Rain Jackets,116,13011.16,3
+September,North,Camp Stoves,78,5529.92,3
+September,North,Backpacks,93,10168.37,5
+September,North,Water Bottles,263,6958.35,15
+September,South,Trail Boots,78,10716.82,1
+September,South,Rain Jackets,111,13022.1,5
+September,South,Camp Stoves,74,5526.54,5
+September,South,Backpacks,80,8482.49,2
+September,South,Water Bottles,272,7192.64,7
+September,East,Trail Boots,85,11079.99,2
+September,East,Rain Jackets,109,12643.95,6
+September,East,Camp Stoves,81,5787.64,2
+September,East,Backpacks,112,11695.0,5
+September,East,Water Bottles,324,8805.51,14
+September,West,Trail Boots,111,14736.95,7
+September,West,Rain Jackets,137,15351.43,6
+September,West,Camp Stoves,94,6852.0,2
+September,West,Backpacks,125,13029.97,6
+September,West,Water Bottles,395,10307.58,21

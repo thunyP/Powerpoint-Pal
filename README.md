@@ -15,6 +15,7 @@ You can also ask it questions about your documents, and it answers with citation
 | `tools.py` | The agent's tools: `list_sources`, `read_source`, `summarize_excel`, `query_data`, `make_chart`, `build_pptx`, `review_deck`. |
 | `build_faiss_index.py` | RAG step 1: loads the documents, chunks them, embeds them and saves a FAISS index. |
 | `ui_effects.js` | Custom cursor and scrollbars for the app. |
+| `sample_data/` | Fictional demo documents and spreadsheet used to seed the Sample Project. |
 
 **Routes the agent can take for a question:**
 - **RAG**: a question about what the documents say. `agent.retrieve_context` finds the
@@ -41,6 +42,25 @@ tool calls and results), and the new question with its retrieved excerpts.
 **Terminal output:** for each question, the terminal shows the retrieved chunks with
 their scores, every tool call with its arguments, and every tool result. Set
 `DECK_DEBUG=0` to turn it off.
+
+## Try it with the sample data
+
+`sample_data/` holds a **fictional** company, Trailhead Outfitters, and its Q3 2026 review:
+a sales spreadsheet (`q3_sales_data.csv`), meeting notes, a customer survey (`.docx`), a market
+report (`.pdf`) and last quarter's deck (`.pptx`). On a fresh install the app copies them into a
+ready-made **Sample Project**, with the audience and objective already filled in.
+
+Example questions, one for each route the agent can take:
+
+| Route | Question |
+|---|---|
+| RAG | What was decided about the East region expansion, and why? |
+| Tool | What was total Q3 revenue by region? |
+| Both | Did we beat the Q3 revenue target set in the meeting notes? |
+| Out of scope | Who won the 2022 World Cup? |
+
+Then ask it to *propose a storyline*, approve the outline, and download the deck.
+Note that scanned or image-only PDFs have no text to read or search: use PDFs with real text.
 
 ## Run it locally
 

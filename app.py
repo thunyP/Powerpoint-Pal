@@ -10,6 +10,7 @@ Run it with:  streamlit run app.py
 import os
 import re
 import json
+import shutil
 from pathlib import Path
 import streamlit as st
 import streamlit.components.v1 as components
@@ -145,8 +146,27 @@ def create_project():
     st.session_state.project_error = ""
 
 
+SAMPLE_FOLDER = "sample_data"          # fictional demo files that ship with the repo
+SAMPLE_PROJECT = "Sample Project"
+
+
+def seed_sample_project():
+    """Copies the fictional demo files into a ready-to-use project, so a fresh install
+    (for example a newly deployed app) isn't empty."""
+    tools.set_project(project_path(SAMPLE_PROJECT))  # creates its folders
+    for name in os.listdir(SAMPLE_FOLDER):
+        shutil.copy(os.path.join(SAMPLE_FOLDER, name), os.path.join(tools.SOURCE_FOLDER, name))
+    save_json(project_path(SAMPLE_PROJECT, "settings.json"), {
+        "audience": "Trailhead Outfitters leadership team",
+        "objective": "Present the Q3 2026 results against target and recommend priorities for Q4",
+    })
+
+
 if not list_projects():
-    tools.set_project(project_path("Project 1"))
+    if os.path.isdir(SAMPLE_FOLDER):
+        seed_sample_project()
+    else:
+        tools.set_project(project_path("Project 1"))
 
 # ----------------------------------------------------------------------
 # Sidebar: choose project, upload files, audience, objective
