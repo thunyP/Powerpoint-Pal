@@ -1,5 +1,7 @@
 # Multi-File PowerPoint Builder Agent
 
+**Live app:** https://thunyp-powerpoint-pal-app-bubeoa.streamlit.app
+
 An AI agent that turns a pile of source files (Excel sheets, Word documents, PDFs,
 meeting notes, old decks) into a first-draft PowerPoint. You upload the files, say who
 the audience is and what the deck is for, and the agent proposes a storyline. Once you
