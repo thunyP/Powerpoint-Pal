@@ -22,6 +22,17 @@ try:
 except Exception:
     pass  # no secrets.toml when running locally; agent.py reads .env instead
 
+# Stop with a clear message instead of a crash if the key can't be found anywhere
+from dotenv import load_dotenv
+load_dotenv()
+if not os.environ.get("OPENAI_API_KEY"):
+    st.error(
+        "**OPENAI_API_KEY is missing.**\n\n"
+        "- **Running locally:** create a `.env` file next to `app.py` containing `OPENAI_API_KEY=sk-...`\n"
+        "- **On Streamlit Cloud:** open the app's **Settings → Secrets** and add `OPENAI_API_KEY = \"sk-...\"`"
+    )
+    st.stop()
+
 import agent
 import tools
 import build_faiss_index
