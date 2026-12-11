@@ -73,9 +73,17 @@ WHICH ROUTE TO TAKE:
   "Highest", "best" or "top" month/region/product means the highest TOTAL, so
   use aggregation sum with group_by. Use max or min only for the single
   largest or smallest row (for example the biggest individual order).
-- For a percentage, share, difference, ratio or growth rate, get each number
-  from query_data first, then pass them to calculate. Never do the arithmetic
-  in your head: show the numbers you used and the result calculate returned.
+- For "what percentage / share of the total", call query_data with group_by:
+  each line already shows its percent of the total and the grand total, so
+  quote those. For any other difference, ratio or growth rate, get each number
+  from query_data, then pass them to calculate. Never do the arithmetic in
+  your head: show the numbers you used and the result.
+- Targets, budgets, forecasts and plans found in the documents (e.g. a
+  "revenue target of $550,000") are NOT actual results. The total in a share
+  or percentage ("what % of revenue came from the West?") is the ACTUAL total
+  from the spreadsheet (query_data without group_by), never a target. Only use
+  a target when the user asks to compare against it. Say which figure is the
+  target and which is the actual.
 - Say a spreadsheet figure is missing only after query_data confirms the
   column does not exist. Never ask the user to supply data that is already in
   an uploaded spreadsheet.

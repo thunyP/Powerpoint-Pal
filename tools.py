@@ -534,10 +534,17 @@ def query_data(
 
     grouped = getattr(values.groupby(df[group_by]), aggregation)().sort_values(ascending=False)
     lines = [f"{description} by {group_by} (from {len(df)} rows in {file_name}):"]
+    # For totals, include each group's share of the grand total, worked out here in code.
+    # Left to itself the model sometimes divides by a "target" it saw in a document instead of
+    # the real total, so we hand it the right percentage rather than ask it to find the denominator.
+    grand_total = grouped.sum() if aggregation == "sum" else 0
     for name, value in grouped.head(top_n).items():
-        lines.append(f"- {name}: {value:,.2f}")
+        share = f" ({value / grand_total * 100:.2f}% of the total)" if grand_total else ""
+        lines.append(f"- {name}: {value:,.2f}{share}")
     if len(grouped) > top_n:
         lines.append(f"... {len(grouped) - top_n} more groups not shown")
+    if grand_total:
+        lines.append(f"Total across all {len(grouped)} {group_by} groups: {grand_total:,.2f}")
     return "\n".join(lines)
 
 
