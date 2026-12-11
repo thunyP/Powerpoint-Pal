@@ -273,6 +273,11 @@ def make_chart(
     for s in series:
         if len(s["values"]) != len(labels):
             return f"Chart not made: series '{s['name']}' has {len(s['values'])} values but there are {len(labels)} labels."
+        # An all-zero series is almost always a placeholder the model made up instead of looking
+        # the numbers up, so refuse it and send the model back to the data tools.
+        if all(float(v) == 0 for v in s["values"]):
+            return (f"Chart not made: every value in series '{s['name']}' is 0, which looks like invented placeholder data. "
+                    "Call query_data (use group_by for a breakdown) to get the real numbers, then call make_chart again.")
     if chart_type in ("pie", "donut"):
         series = series[:1]
         if len(labels) > 6:
@@ -685,12 +690,20 @@ def build_pptx(
     Call make_chart for every chart first and pass the returned paths as chart_file.
     Choose a layout for each slide and vary them. ALWAYS give every slide except section slides a source and speaker notes.
     ALWAYS call review_deck right after this tool.
+    The title slide is created automatically from deck_title: do NOT add a title slide to `slides`. Start `slides` with the first content slide.
     """
     prs = Presentation()
     prs.slide_width = Inches(13.333)   # widescreen 16:9
     prs.slide_height = Inches(7.5)
     blank_layout = prs.slide_layouts[6]
     warnings = []
+
+    # The model often starts `slides` with a slide titled like the deck, which would give the
+    # deck two identical title slides (and send the agent into a rebuild loop, because
+    # review_deck flags it). Drop that slide here instead of relying on the model to notice.
+    if slides and (slides[0].get("title") or "").strip().lower() == deck_title.strip().lower():
+        slides = slides[1:]
+        warnings.append("The first slide repeated the deck title, so it was removed (the title slide is made from deck_title).")
     dark, light = _c("dark"), _c("light")
 
     # ---- Title slide ----
@@ -855,7 +868,7 @@ def build_pptx(
     result = f"Deck saved: {path} ({len(slides) + 1} slides including the title slide)."
     if warnings:
         result += "\nWarnings:\n" + "\n".join("- " + w for w in warnings)
-    return result + "\nNext: call review_deck to check it."
+    return result + f"\nNext: call review_deck with file_name='{file_name}' to check it."
 
 
 # ======================================================================
@@ -904,7 +917,9 @@ def review_deck(file_name: Annotated[str, "The .pptx file name in the output fol
         if title:
             key = title.lower()
             if key in seen_titles:
-                problems.append(f"{where}: same title as slide {seen_titles[key]}.")
+                hint = (" Slide 1 is the title slide that build_pptx creates from deck_title, so remove this slide from `slides`."
+                        if seen_titles[key] == 1 else " Give it a different title.")
+                problems.append(f"{where}: same title as slide {seen_titles[key]}.{hint}")
             seen_titles.setdefault(key, number)
 
         if number == 1:

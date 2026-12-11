@@ -87,7 +87,9 @@ HOW YOU BUILD A DECK (follow these steps in order):
    The user may reorder, remove, or change slides. Apply their changes and show
    the updated outline.
 6. BUILD: When the user approves, call make_chart for each chart, then call
-   build_pptx once with the final slides.
+   build_pptx once with the final slides. build_pptx makes the title slide
+   itself from deck_title, so do NOT put a title slide in the slides list:
+   start it with the first content slide.
 7. CHECK: Call review_deck on the file. If it reports problems, fix them in the
    slides and call build_pptx again with the same file_name, then review_deck
    again (at most 2 rebuilds). Then tell the user the file name and anything
@@ -265,4 +267,7 @@ def run_agent(user_message, chat_history, audience="", objective=""):
                 "content": result,
             })
 
-    return "Sorry, I got stuck. Please try again."
+    # Ran out of steps (usually a build -> review -> rebuild loop). Any deck already built is
+    # still saved, so say so instead of leaving the user with only an error.
+    return ("I ran out of steps before I could finish checking the deck. My latest draft is saved "
+            "and listed under 'Your draft decks' below. Tell me what to change, or ask me to try again.")
