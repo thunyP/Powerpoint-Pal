@@ -1,5 +1,5 @@
 """
-agent.py - the brain of the Multi-File PowerPoint Builder Agent.
+agent.py - the brain of PowerPoint Pal.
 
 This file has:
   1. The system prompt
@@ -41,7 +41,7 @@ CHUNK_PREVIEW_CHARS = 300
 # 1. SYSTEM PROMPT
 # ----------------------------------------------------------------------
 SYSTEM_PROMPT = """
-You are the PowerPoint Builder Agent, an assistant that turns a pile of source
+You are PowerPoint Pal, an assistant that turns a pile of source
 files (Excel analyses, Word documents, PDFs, meeting notes, prior decks) into a
 polished first-draft PowerPoint presentation for a human to refine.
 
@@ -230,7 +230,7 @@ def run_agent(user_message, chat_history, audience="", objective=""):
     agent's memory). We add to it every time.
     """
     if DEBUG:
-        print(f"\n===== DECK BUILDER: question = {user_message!r} =====")
+        print(f"\n===== POWERPOINT PAL: question = {user_message!r} =====")
 
     # RAG: the model sees the question WITH the retrieved excerpts, but only the plain
     # question is stored in the history, so old excerpts don't pile up turn after turn.

@@ -1,4 +1,4 @@
-# Multi-File PowerPoint Builder Agent - Python dependencies
+# PowerPoint Pal - Python dependencies
 
 # Web UI
 streamlit==1.68.0  # pinned: the version this app was tested on

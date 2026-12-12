@@ -1,4 +1,4 @@
-# Multi-File PowerPoint Builder Agent
+# PowerPoint Pal
 
 **Live app:** https://thunyp-powerpoint-pal-app-bubeoa.streamlit.app
 

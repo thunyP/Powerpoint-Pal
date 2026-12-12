@@ -1,5 +1,5 @@
 """
-app.py - the Streamlit screen for the PowerPoint Builder Agent.
+app.py - the Streamlit screen for PowerPoint Pal.
 
 This file only handles what the user SEES (layout, colors, logo, chat).
 All of the thinking happens in agent.py.
@@ -47,7 +47,7 @@ if os.path.exists("agent_icon.png"):
 else:
     AGENT_AVATAR = "🤖"
 
-st.set_page_config(page_title="Multi-File PowerPoint Builder Agent", page_icon="🤖",layout="wide")
+st.set_page_config(page_title="PowerPoint Pal", page_icon="🤖",layout="wide")
 
 # ----------------------------------------------------------------------
 # Visual styling: same scheme as the BSAN 340 Analytics Copilot
@@ -84,9 +84,9 @@ hr{border-color:#C9A227 !important}
 </style>""", unsafe_allow_html=True)
 
 st.markdown(
-    '<div class="welcome"><div class="title"><span class="star">✻</span> Welcome to <b>PowerPoint Builder Agent</b>!</div>'
+    '<div class="welcome"><div class="title"><span class="star">✻</span> Welcome to <b>PowerPoint Pal</b>!</div>'
     '<div class="dim">Turn spreadsheets, reports, and meeting notes into a first-draft PowerPoint.</div>'
-    '<div class="dim">cwd: BSAN 400 / multi-file deck builder</div></div>',
+    '<div class="dim">cwd: BSAN 400 / powerpoint-pal</div></div>',
     unsafe_allow_html=True,
 )
 st.markdown(
@@ -286,7 +286,7 @@ with st.sidebar:
 if len(st.session_state.chat_history) == 0:
     with st.chat_message("assistant", avatar=AGENT_AVATAR):
         st.write(
-            "Hi! I'm your Multi-File PowerPoint Builder Agent. Upload your files, tell me the audience "
+            "Hi! I'm your PowerPoint Pal. Upload your files, tell me the audience "
             "and objective on the left, then say **\"Propose a storyline\"**. "
             "You approve the outline before I build any slides."
         )
@@ -303,7 +303,7 @@ for message in st.session_state.chat_history:
 # ----------------------------------------------------------------------
 # Chat box
 # ----------------------------------------------------------------------
-user_input = st.chat_input("Ask the Deck Builder...")
+user_input = st.chat_input("Ask PowerPoint Pal...")
 
 if user_input:
     with st.chat_message("user", avatar=USER_AVATAR):
